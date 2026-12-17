@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SECURITY ALERT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080000;
+ color:red;
+ font-family:monospace;
+ overflow:hidden;
+ animation:flash .2s infinite;
+}
+#screen{
+ min-height:100vh;
+ padding:18px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+h1{
+ font-size:clamp(38px,11vw,70px);
+ text-shadow:0 0 20px red;
+ animation:blink .15s infinite;
+}
+#warning{
+ font-size:22px;
+ font-weight:bold;
+ margin:15px;
+}
+#logs{
+ width:100%;
+ height:20000px;
+ overflow:hidden;
+ text-align:left;
+ color:#ff5555;
+ font-size:1300px;
+ overflow-wrap:anywhere;
+}
+.line{margin:5px 0}
+@keyframes blink{
+ 0%,100%{opacity:1}
+ 50%{opacity:.35}
+}
+@keyframes flash{
+ 0%,100%{background:#080000}
+ 50%{background:#350000}
+}
+</style>
+</head>
+<body>
+<div id="screen">
+ <h1>einfach<br>deine daten werden gesendet</h1>
+ <div id="warning">⚠ SICHERHEITSALARM ⚠</div>
+ <div id="logs"></div>
+</div>
+
+<script>
+const logs=document.getElementById("logs");
+
+const messages=[
+"SYSTEM WARNUNG: Unbekannter Zugriff erkannt",
+"Sicherheitsstatus: KRITISCH",
+"Verbindung wird überprüft...",
+"WARNUNG: Systemüberwachung aktiv",
+"Unbekannter Benutzer",
+"Sicherheitsprotokoll wird geladen...",
+"ACHTUNG: Sicherheitsalarm!",
+"Systemstatus:  VERIFIZIERT",
+"Netzwerkprüfung läuft...",
+"Ungewöhnliche Aktivität erkannt",
+"Sicherheitsprüfung läuft...",
+"Systemscan läuft...",
+"ALARM: Zugriff erkannt!",
+"Systemprüfung wird wiederholt..."
+];
+
+setInterval(()=>{
+ const line=document.createElement("div");
+ line.className="line";
+ line.textContent="> "+messages[Math.floor(Math.random()*messages.length)];
+ logs.appendChild(line);
+
+ while(logs.children.length>15){
+  logs.removeChild(logs.firstChild);
+ }
+},100);
+</script>
+</body>
+</html>
